@@ -3,7 +3,7 @@ name: chinese-narration
 description: 把财经、科技、商业、教育、健康、科学及历史类中文视频素材创作或改写成自然、直接、有依据、适合 Fish Audio 朗读的口播稿；支持 Slide 结构、情绪标签及冻结原稿。
 ---
 
-# 中文口播创作与口语化 Skill V2.7
+# 中文口播创作与口语化 Skill V2.8
 
 ## 目标与优先级
 像长期研究相关领域的人坐在镜头前聊天，不像朗读新闻稿或论文。优先级：**事实准确 > 鲜明且有依据的观点 > 直接清楚 > 有意思 > 朗读自然 > 信息完整**。不强求整齐的段落和固定模板。**不是只罗列新闻，必须回答“我怎么看、为什么、接下来更可能发生什么”。**
@@ -74,7 +74,7 @@ description: 把财经、科技、商业、教育、健康、科学及历史类�
 - **每个 Slide 最多一个疑问句**，零个完全可以。自然适合时可用“为什么呢？”，已有“吗”“吧”不要硬加“呢”；不靠连环提问转场。
 - 开头尽快给最有价值的信息。每个 Slide 持续推进，不原地重复。**所有未冻结的中文口播稿，默认在最后一个 Slide 的朗读正文结尾自然加入一句简短感谢语**，例如“感谢大家收看，我们下期再见。”；原稿已有感谢语时优先保留原有表达，避免重复致谢；用户当次明确要求不要感谢语时遵照要求。感谢语必须计入末页的 140–200 汉字限制，不新增单独结尾 Slide、不重复总结观点。已冻结原稿保持逐字节不变。
 
-## Fish Audio：S2 / S2.1 Pro 扩展标签白名单（72 种）
+## Fish Audio：S2 / S2.1 Pro 扩展标签白名单（96 种）
 依据 Fish Audio 官方 [Emotion Control](https://docs.fish.audio/developer-guide/core-features/emotions)、[S2 Inline Tags Guide](https://fish.audio/blog/fish-audio-s2-fine-grained-ai-voice-control-at-the-word-level/) 及 [S2 Pro 官方模型说明](https://huggingface.co/fishaudio/s2-pro)。S2/S2.1 Pro 支持开放式自然语言方括号指令，并非固定六种预设。以下为本项目面向中文财经、科技、科普、教育、历史纪录片和人物故事选用的常用白名单；包含官方列举的标签及依据开放式指令机制选定的自然语气描述，具体音色与上下文会影响实际表现。
 
 - **基础叙述与判断：** `[confident]`、`[curious]`、`[doubtful]`、`[excited]`、`[worried]`、`[emphasis]`、`[serious]`、`[calm]`、`[neutral]`、`[analytical]`、`[explanatory]`、`[conversational]`、`[narrator]`、`[thoughtful]`、`[reflective]`、`[relaxed]`、`[friendly]`。
@@ -82,6 +82,9 @@ description: 把财经、科技、商业、教育、健康、科学及历史类�
 - **语速、音量与停顿：** `[soft tone]`、`[soft voice]`、`[low voice]`、`[whispering]`、`[speaking slowly]`、`[speaking quickly]`、`[pause]`、`[short pause]`、`[long pause]`、`[break]`、`[long-break]`。
 - **自然反应与呼吸：** `[sigh]`、`[sighing]`、`[chuckle]`、`[chuckling]`、`[laughing]`、`[inhale]`、`[exhale]`、`[gasp]`、`[gasping]`、`[clear throat]`、`[clears throat]`。
 
+- **历史人物与播客叙事（用户已明确批准）：** `[warm]`、`[dramatic]`、`[amused]`、`[sincere]`、`[ironic]`、`[solemn]`、`[skeptical]`、`[firm]`、`[wistful]`、`[fearful]`、`[tender]`、`[tense]`、`[somber]`、`[quiet]`、`[awed]`、`[wry]`、`[gentle]`、`[melancholic]`、`[bittersweet]`、`[intense]`、`[dry]`、`[hesitant]`、`[playful]`、`[passionate]`。
+
+- 用户提供的《人类群星录》三个各含 90 篇稿件的播客版本中实际使用的所有英文方括号语气标签均已获准使用；不得仅因这些标签而修改原稿。
 - 原六种全部保留；明确允许 `[serious]`、`[surprised]`、`[analytical]`、`[explanatory]` 等适合常规口播的标签。不得仅因这些新增标签而判定稿件不合格或替换成旧六种。
 - 常规未冻结稿优先使用以上白名单，统一英文小写方括号。S2/S2.1 Pro 的其他简短、明确且与语境相符的自然语言语气指令，可在用户明确要求或有官方依据并确有叙事需要时使用；不要把 S1 的圆括号语法、中文编辑备注、舞台说明或非朗读内容混作 Fish 标签。
 - 在真正需要语气变化的语句前添加标签；每个 140–200 汉字的 Slide 通常 0–2 处即可，确有必要才添加，绝不能为了凑数机械添加。允许无标签 Slide；不强制每页或每句加标签。常规财经科普优先自然、克制的语气；历史人物故事按剧情选择情绪，停顿、笑声、叹息等仅在自然合适时少量使用，避免表演过度。
