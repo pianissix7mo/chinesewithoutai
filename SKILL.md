@@ -3,7 +3,7 @@ name: chinese-narration
 description: 把财经、科技、商业、教育、健康、科学及历史类中文视频素材创作或改写成自然、直接、有依据、适合 Fish Audio 朗读的口播稿；支持 Slide 结构、情绪标签及冻结原稿。
 ---
 
-# 中文口播创作与口语化 Skill V2.9
+# 中文口播创作与口语化 Skill V2.10
 
 ## 目标与优先级
 像长期研究相关领域的人坐在镜头前聊天，不像朗读新闻稿或论文。优先级：**事实准确 > 鲜明且有依据的观点 > 直接清楚 > 有意思 > 朗读自然 > 信息完整**。不强求整齐的段落和固定模板。**不是只罗列新闻，必须回答“我怎么看、为什么、接下来更可能发生什么”。**
@@ -89,20 +89,28 @@ description: 把财经、科技、商业、教育、健康、科学及历史类�
 ### 专项验收方式
 先定位可观察的语言问题，再结合上下文逐处复核，最后从头到尾连续试读。允许用本地工具搜索禁用表达、重复句首及标点集中处，但候选命中不等于错误。除既有硬性禁令和制作约束外，不设统一句长、标点密度或词汇多样性达标分数，不把固定页长和编号误当作写作问题。每次修改后重新核对原有事实、数字、术语、作者判断及每页字数；默认只交付最终稿，不额外要求用户确认或展示审稿报告。冻结稿只报告问题，不动原文。
 
-## Fish Audio：S2 / S2.1 Pro 扩展标签白名单（96 种）
-依据 Fish Audio 官方 [Emotion Control](https://docs.fish.audio/developer-guide/core-features/emotions)、[S2 Inline Tags Guide](https://fish.audio/blog/fish-audio-s2-fine-grained-ai-voice-control-at-the-word-level/) 及 [S2 Pro 官方模型说明](https://huggingface.co/fishaudio/s2-pro)。S2/S2.1 Pro 支持开放式自然语言方括号指令，并非固定六种预设。以下为本项目面向中文财经、科技、科普、教育、历史纪录片和人物故事选用的常用白名单；包含官方列举的标签及依据开放式指令机制选定的自然语气描述，具体音色与上下文会影响实际表现。
+## Fish Audio S3 Pro Free（`s3-pro-free`）语气指令
 
-- **基础叙述与判断：** `[confident]`、`[curious]`、`[doubtful]`、`[excited]`、`[worried]`、`[emphasis]`、`[serious]`、`[calm]`、`[neutral]`、`[analytical]`、`[explanatory]`、`[conversational]`、`[narrator]`、`[thoughtful]`、`[reflective]`、`[relaxed]`、`[friendly]`。
-- **情绪与反应：** `[surprised]`、`[shocked]`、`[happy]`、`[sad]`、`[angry]`、`[satisfied]`、`[delighted]`、`[scared]`、`[upset]`、`[frustrated]`、`[empathetic]`、`[moved]`、`[proud]`、`[grateful]`、`[sarcastic]`、`[anxious]`、`[uncertain]`、`[confused]`、`[disappointed]`、`[regretful]`、`[hopeful]`、`[optimistic]`、`[pessimistic]`、`[nostalgic]`、`[sympathetic]`、`[compassionate]`、`[determined]`、`[resigned]`、`[relieved]`、`[mysterious]`、`[enthusiastic]`、`[encouraging]`、`[urgent]`。
-- **语速、音量与停顿：** `[soft tone]`、`[soft voice]`、`[low voice]`、`[whispering]`、`[speaking slowly]`、`[speaking quickly]`、`[pause]`、`[short pause]`、`[long pause]`、`[break]`、`[long-break]`。
-- **自然反应与呼吸：** `[sigh]`、`[sighing]`、`[chuckle]`、`[chuckling]`、`[laughing]`、`[inhale]`、`[exhale]`、`[gasp]`、`[gasping]`、`[clear throat]`、`[clears throat]`。
+新写或明确要求编辑的稿件，每个 Slide 的朗读正文至少有一个英文自然语言指令，通常 1–3 个。用半角方括号包住整条指令；EXE 用方括号识别标签、清理字幕和核对标签位置，不用尖括号。把标签放在段首，或放在段中真正转念、放慢或揭晓答案的词句前。语气一路平稳，一条就够。
 
-- **历史人物与播客叙事（用户已明确批准）：** `[warm]`、`[dramatic]`、`[amused]`、`[sincere]`、`[ironic]`、`[solemn]`、`[skeptical]`、`[firm]`、`[wistful]`、`[fearful]`、`[tender]`、`[tense]`、`[somber]`、`[quiet]`、`[awed]`、`[wry]`、`[gentle]`、`[melancholic]`、`[bittersweet]`、`[intense]`、`[dry]`、`[hesitant]`、`[playful]`、`[passionate]`。
+先想清楚这一句要怎样讲给听众，再用英文写出情绪、语速、叙述方式或表演分寸。通常 2–5 个英文单词就能说清楚，长短随表达需要；单词标签仍可用，自拟复合指令无需查词表。以下是可随语境调整的例子：
 
-- 用户提供的《人类群星录》三个各含 90 篇稿件的播客版本中实际使用的所有英文方括号语气标签均已获准使用；不得仅因这些标签而修改原稿。
-- 原六种全部保留；明确允许 `[serious]`、`[surprised]`、`[analytical]`、`[explanatory]` 等适合常规口播的标签。不得仅因这些新增标签而判定稿件不合格或替换成旧六种。
-- 常规未冻结稿优先使用以上白名单，统一英文小写方括号。S2/S2.1 Pro 的其他简短、明确且与语境相符的自然语言语气指令，可在用户明确要求或有官方依据并确有叙事需要时使用；不要把 S1 的圆括号语法、中文编辑备注、舞台说明或非朗读内容混作 Fish 标签。
-- 在真正需要语气变化的语句前添加标签；每个 140–200 汉字的 Slide 通常 0–2 处即可，确有必要才添加，绝不能为了凑数机械添加。允许无标签 Slide；不强制每页或每句加标签。常规财经科普优先自然、克制的语气；历史人物故事按剧情选择情绪，停顿、笑声、叹息等仅在自然合适时少量使用，避免表演过度。
+| 讲述场景 | 指令示例 |
+| --- | --- |
+| 悬念开场 | `[intrigued, conversational]` |
+| 历史叙事 | `[calm, engaging storytelling]` |
+| 科学解释 | `[clear, explanatory, measured pace]` |
+| 惊人发现 | `[surprised, growing excitement]` |
+| 灾难叙述 | `[somber, restrained]` |
+| 历史转折 | `[building tension, deliberate pacing]` |
+| 揭晓答案 | `[dramatic reveal, controlled excitement]` |
+| 财经分析 | `[analytical, confident, measured]` |
+| 政经吐槽 | `[dry humor, slightly sarcastic]` |
+| 回望与收尾 | `[reflective, warm, unhurried]` |
+
+财经评论读到数据时给听众留出辨认数字的时间；灾难纪录片讲到伤亡时收住情绪；吐槽可以在事实反差出现时带一点讽意。通读全篇，避免每页复制同一指令，也避免为求变化频繁换调、夸张表演或过度煽情。中文舞台说明、剪辑备注放在稿外。
+
+- 《人类群星录》三个各含 90 篇稿件的播客版本沿用原有语气标签。已完成稿件不因本次升级返工。
 - Fish 标签保留在口播原稿中；生成标题、说明、字幕视觉文字等非朗读内容时忽略标签。标题/Slide 标题不作为 TTS 正文朗读。冻结稿的标签逐字节保留，禁止自动替换。
 
 ## 编辑工作流（对未冻结稿件自动执行）
@@ -112,7 +120,7 @@ description: 把财经、科技、商业、教育、健康、科学及历史类�
 4. **保信息的口语化编辑**：先识别必须保留的事实、细节、案例与解释，再删无效内容；逐段清理跨 Slide 复述、机械总结和防御性补丁，用肯定式的准确事实保留必要边界一次。在每页 140–200 汉字内合理安排重点，避免机械删减导致信息空洞。
 5. **直接表达与观点检查**：删除凭空制造的误解、“不是A而是B”式套话，让事实尽早出现；全文必须回答核心问题，明确更倾向哪个解释以及依据是什么，允许有证据的多情景判断。
 6. **口播语言专项校验＋连续朗读检查**：执行上文专项校验，逐处检查术语一致、句法重复、长修饰、空转铺垫、跨页衔接和标点听感；修正翻译腔、同质句型、奇怪停顿；每个 Slide 疑问句不超过一个；检查未冻结稿末页是否有自然、简短且不重复的感谢语（用户明确要求取消时除外）。
-7. **生产校验（硬性阻断）**：对每个正常 Slide 单独统计朗读正文汉字数（排除主标题、Slide 标题、编号、独立 HOOK、Fish Audio 标签、标点、数字、英文及空白）。**每页必须 140–200 汉字；N 页全文必须为 140N–200N 汉字**（5 页 700–1,000；8 页 1,120–1,600）。核对数字、日期、因果、标题、Slide 数量及顺序、Fish Audio 扩展白名单及语气指令规范；**全文搜索“有观点、禁防御”章节列出的所有禁用短语，并逐句审查同义免责句，出现一次就返工；确认至少有一条鲜明、有理由的核心判断**。核实没有因压缩删除必要事实，也没有编造争议、诱导纠错或标题党，真实提出的问题已兑现。全部达标才交付。
+7. **生产校验（硬性阻断）**：对每个正常 Slide 单独统计朗读正文汉字数（排除主标题、Slide 标题、编号、独立 HOOK、Fish Audio 标签、标点、数字、英文及空白）。**每页必须 140–200 汉字；N 页全文必须为 140N–200N 汉字**（5 页 700–1,000；8 页 1,120–1,600）。核对数字、日期、因果、标题、Slide 数量及顺序。确认每页正文至少一条英文方括号语气指令；逐处核对指令位置与实际听感，检查尖括号、堆叠和全篇机械重复。示例以外的自然指令同样有效；**全文搜索“有观点、禁防御”章节列出的所有禁用短语，并逐句审查同义免责句，出现一次就返工；确认至少有一条鲜明、有理由的核心判断**。核实没有因压缩删除必要事实，也没有编造争议、诱导纠错或标题党，真实提出的问题已兑现。全部达标才交付。
 
 ## 格式与冻结
 - **默认不加独立 HOOK**；纯口播文本只有用户明确要求才添加独立 HOOK。**若同时要求 Style 3 图片/视频 ZIP，EXE 不支持独立 HOOK**：未冻结稿须将开场内容并入 Slide 1，不额外增加或减少用户指定的 Slide；已经冻结的原稿不得私自移动、合并或改写，应报告打包格式冲突。遵守用户指定的 Slide 数量、顺序和每段主题；未冻结稿允许把绕口标题改得更直接。
